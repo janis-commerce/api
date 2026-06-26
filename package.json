@@ -9,7 +9,7 @@
     "test-ci": "nyc --reporter=lcov --reporter=text-summary mocha --exit --require tests/resources/bootstrap --recursive tests/",
     "coverage": "nyc npm test",
     "lint": "eslint lib/ tests/",
-    "build-types": "sh scripts/build-types.sh",
+    "build-types": "node init && sh scripts/build-types.sh",
     "prepare": "husky install"
   },
   "files": [
