@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [8.3.0] - 2026-10-22
+### Added
+- `sourceIp` optional request property in `Dispatcher`, exposed in the API through the `sourceIp` getter (`undefined` when not received)
+- `INVALID_SOURCE_IP` error code (`10`) when the received `sourceIp` is not a string
+
 ## [8.2.0] - 2026-07-03
 ### Added
 - `shouldLogAsCore` getter to force an API request log to be saved as a core log (`Log.addCore`) even when the session has a `clientCode`
