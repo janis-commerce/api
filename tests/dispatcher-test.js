@@ -281,6 +281,11 @@ describe('Dispatcher', () => {
 			const endpoint = 'valid/endpoint';
 			noObjects.forEach(authenticationData => testConstructorReject(APIError.codes.INVALID_AUTHENTICATION_DATA, { endpoint, authenticationData }));
 		});
+
+		it('Should reject when invalid sourceIp given', () => {
+			const endpoint = 'valid/endpoint';
+			noStrings.forEach(sourceIp => testConstructorReject(APIError.codes.INVALID_SOURCE_IP, { endpoint, sourceIp }));
+		});
 	});
 
 	context('5xx errors', () => {
@@ -537,6 +542,7 @@ describe('Dispatcher', () => {
 				assert.deepStrictEqual(api.pathParameters, ['10']);
 				assert.deepStrictEqual(api.headers, { 'my-header': 'foo' });
 				assert.deepStrictEqual(api.cookies, { 'my-cookie': 'bar' });
+				assert.deepStrictEqual(api.sourceIp, '203.0.113.10');
 				assert.deepStrictEqual(api.session.clientCode, 'fizzmod');
 				assert.deepStrictEqual(api.data, { foo: 'bar' });
 				assert.deepStrictEqual(api.rawData, JSON.stringify({ foo: 'bar' }));
@@ -546,9 +552,21 @@ describe('Dispatcher', () => {
 				endpoint: 'api/valid-endpoint/10',
 				headers: { 'my-header': 'foo' },
 				cookies: { 'my-cookie': 'bar' },
+				sourceIp: '203.0.113.10',
 				authenticationData: { clientCode: 'fizzmod' },
 				data: { foo: 'bar' },
 				rawData: JSON.stringify({ foo: 'bar' })
+			}, 200);
+		});
+
+		it('Should return undefined sourceIp when not received', async function() {
+
+			extraProcess = api => {
+				assert.deepStrictEqual(api.sourceIp, undefined);
+			};
+
+			await test({
+				endpoint: 'api/valid-endpoint'
 			}, 200);
 		});
 

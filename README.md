@@ -47,6 +47,9 @@ Returns the the headers of the request as a key-value object. Header keys are no
 - **cookies**. *object*.
 Returns the the cookies of the request as a key-value object.
 
+- **sourceIp**. *string*.
+Returns the source IP of the request, as received by the Dispatcher. It will be `undefined` if not received.
+
 ### Setters
 
 All this setters are chainable!
@@ -82,6 +85,7 @@ The request must be an object and can be setup using the following properties:
 * headers {object} A key-value object containing the request headers. Default: `{}`.
 * cookies {object} A key-value object containing the request cookies. Default: `{}`.
 * authenticationData {object} An object containing the request authentication data (see [Session injection](#session-injection)). Default: `{}`.
+* sourceIp {string} The source IP of the request. Default: `undefined`.
 
 ### async dispatch()
 This will dispatch the API. It resolves to an object with the API execution result, with the following properties:
@@ -154,6 +158,7 @@ It also uses the following error codes:
 | Invalid API | 7 | The API does not inherit from API class or does not implement the `process` method |
 | Invalid struct | 8 | The request data does not match the API struct |
 | Invalid authentication data | 9 | The request authentication data received is not an object |
+| Invalid source IP | 10 | The request source IP received is not a string |
 
 
 ## ErrorWithVariables
@@ -370,6 +375,7 @@ const dispatcher = new Dispatcher({
 	data: { status: 'active' },
 	headers: { 'Content-Type': 'application/json' },
 	cookies: { 'my-cookie': 'cookie-value' },
+	sourceIp: '203.0.113.10',
 	authenticationData: { userId: 10, clientCode: 'janiscommerce' }
 });
 
